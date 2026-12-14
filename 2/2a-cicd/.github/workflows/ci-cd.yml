@@ -56,10 +56,13 @@ jobs:
             ${{ env.IMAGE_NAME }}:v${{ github.run_number }}
 
       - name: 6. Deploy Updated Image to Kubernetes
-        if: ${{ secrets.KUBE_CONFIG != '' }}
         env:
           KUBE_CONFIG_DATA: ${{ secrets.KUBE_CONFIG }}
         run: |
+          if [ -z "$KUBE_CONFIG_DATA" ]; then
+            echo "KUBE_CONFIG secret not set; skipping remote cluster deploy."
+            exit 0
+          fi
           mkdir -p $HOME/.kube
           echo "$KUBE_CONFIG_DATA" | base64 -d > $HOME/.kube/config
           sed "s|ghcr.io/OWNER/cats-vs-dogs:latest|${{ env.IMAGE_NAME }}:v${{ github.run_number }}|g" k8s/deployment.yaml | kubectl apply -f -

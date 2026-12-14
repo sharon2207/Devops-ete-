@@ -12,24 +12,24 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./3
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: setup-node@v4
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Install dependencies
+        working-directory: ./3
         run: npm install
 
       - name: Check application build
+        working-directory: ./3
         run: npm run build
 
       - name: Run application tests
+        working-directory: ./3
         run: npm test
