@@ -1,0 +1,8 @@
+Cats vs Dogs has been deployed via Helm!
+
+Release: {{ .Release.Name }}
+Service Type: {{ .Values.service.type }}
+
+To access the application locally:
+  kubectl port-forward svc/{{ include "cats-vs-dogs.fullname" . }}-svc 8080:{{ .Values.service.port }}
+Then open: http://localhost:8080

@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-vs-dogs-cleanup-cronjob
+  labels:
+    app: cats-vs-dogs
+spec:
+  schedule: "*/2 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            job: cats-vs-dogs-cleanup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: cleanup-task
+              image: cats-vs-dogs:v1
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  echo "Starting scheduled maintenance and temp data cleanup..."
+                  sleep 1
+                  echo "Cleaned stale session logs at $(date)"

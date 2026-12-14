@@ -1,0 +1,29 @@
+groups:
+  - name: cats_vs_dogs_alerts
+    rules:
+      - alert: CatsVsDogsAppDown
+        expr: app_up{job="cats-vs-dogs"} == 0 or probe_success{job="blackbox-health"} == 0 or up{job="cats-vs-dogs"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cats vs Dogs application is unavailable"
+          description: "Health probe or application availability dropped to 0 for more than 10 seconds."
+
+      - alert: CatsVsDogsHighMemory
+        expr: process_resident_memory_bytes{job="cats-vs-dogs"} > 62914560
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory consumption on Cats vs Dogs"
+          description: "Resident memory exceeded 60 MiB ({{ $value | humanize1024 }}B)."
+
+      - alert: CatsVsDogsHighTraffic
+        expr: rate(http_requests_total{job="cats-vs-dogs"}[1m]) > 2
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High request rate on Cats vs Dogs"
+          description: "HTTP request rate exceeded 2 req/s over the last minute."

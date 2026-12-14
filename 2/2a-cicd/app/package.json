@@ -1,0 +1,10 @@
+{
+  "name": "cats-vs-dogs-app",
+  "version": "1.0.0",
+  "description": "Lightweight Cats vs Dogs web app for CI/CD and Prometheus monitoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}

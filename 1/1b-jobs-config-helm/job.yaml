@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-vs-dogs-init-job
+  labels:
+    app: cats-vs-dogs
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        job: cats-vs-dogs-init
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init-task
+          image: cats-vs-dogs:v1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Running one-time Cats vs Dogs initialization job..."
+              echo "Verifying vote store schema and seeding initial metadata..."
+              sleep 2
+              echo "Initialization completed successfully at $(date)"

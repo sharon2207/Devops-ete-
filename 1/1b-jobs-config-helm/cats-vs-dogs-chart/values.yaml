@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: cats-vs-dogs
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 5000
+  nodePort: 30180
+
+config:
+  appTitle: "Cats vs Dogs (Helm Release)"
+  appEnv: "production"
+  welcomeMessage: "Deployed via Helm chart!"
+  dbHost: "postgres-db.default.svc.cluster.local"
+  appVersion: "v1.0"
+
+secret:
+  # Override at install/upgrade time: --set secret.dbUser=myuser --set secret.dbPassword=mypass
+  dbUser: "<REDACTED_USER>"
+  dbPassword: "<REDACTED_PASSWORD>"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "64Mi"
+  limits:
+    cpu: "250m"
+    memory: "128Mi"

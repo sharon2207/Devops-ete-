@@ -1,0 +1,60 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "your-dockerhub-user/cats-vs-dogs"
+        IMAGE_TAG  = "v${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                dir('app') {
+                    sh 'node test.js'
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('app') {
+                    sh "docker build --build-arg APP_VERSION=${IMAGE_TAG} -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest ."
+                }
+            }
+        }
+
+        stage('Push Image to Registry') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                    sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
+                    sh "docker push ${IMAGE_NAME}:latest"
+                }
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh "kubectl apply -f k8s/deployment.yaml"
+                sh "kubectl set image deployment/cats-vs-dogs-deployment cats-vs-dogs=${IMAGE_NAME}:${IMAGE_TAG}"
+                sh "kubectl rollout status deployment/cats-vs-dogs-deployment --timeout=120s"
+                sh "kubectl get pods -l app=cats-vs-dogs"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline succeeded! Deployed ${IMAGE_NAME}:${IMAGE_TAG} to Kubernetes."
+        }
+        failure {
+            echo "Pipeline failed. Check stage logs."
+        }
+    }
+}
