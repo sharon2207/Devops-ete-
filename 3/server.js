@@ -4,7 +4,7 @@ const { MongoClient } = require('mongodb');
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://mongo:27017';
 const DB_NAME = process.env.DB_NAME || 'task3db';
-const APP_BANNER = process.env.APP_BANNER || 'Task 3: Node.js + MongoDB App';
+const APP_BANNER = process.env.APP_BANNER || 'Task 3: Node.js + MongoDB App (PR Updated)';
 
 let db = null;
 let dbStatus = 'connecting';
