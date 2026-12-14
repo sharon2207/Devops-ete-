@@ -68,6 +68,6 @@ docker compose ps
 docker network ls
 docker volume ls
 ```
-1. Open **http://localhost:3000** in your browser.
+1. Open **http://localhost:3006** in your browser.
 2. Verify **MongoDB Status** shows **`connected`**, add a note (e.g., `"Hello Docker Compose"`), and submit.
-3. Optional persistence test: run `docker compose down` followed by `docker compose up -d`, refresh http://localhost:3000, and confirm your saved note is still there!
+3. Optional persistence test: run `docker compose down` followed by `docker compose up -d`, refresh http://localhost:3006, and confirm your saved note is still there!

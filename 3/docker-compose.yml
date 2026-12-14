@@ -4,7 +4,7 @@ services:
     image: node-mongo-task3:v1
     container_name: task3-node-app
     ports:
-      - "3000:3000"
+      - "3006:3000"
     environment:
       - PORT=3000
       - MONGO_URI=mongodb://mongo:27017
